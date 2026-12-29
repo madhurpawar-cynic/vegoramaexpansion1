@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjabi Angithi — Pan-India Expansion Strategy & Live Simulator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Touch-friendly executive sliders */
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #d97706;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type='range']::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+    input[type='range']::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #d97706;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .tab-panel { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP STICKY EXECUTIVE HEADER -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-0">
+      <!-- Top Row: Brand Title + Export Action -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-black text-white text-base shadow-md shrink-0">
+            PA
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+              Punjabi Angithi — Pan-India Expansion Strategy &amp; Live Simulator
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400">
+              CEO Presentation Suite &nbsp;•&nbsp; Live-Cooked Pure Veg &nbsp;•&nbsp; 6.5–7 km Spacing Rule &nbsp;•&nbsp; 10–12% Target Net Margin
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition-colors min-h-[38px]">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+            </svg>
+            Print / Export View
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Touch-Friendly Navigation Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto pb-0 -mx-1 px-1" aria-label="Dashboard Tabs">
+        <button data-tab="overview" class="nav-tab flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-amber-500 text-amber-400 whitespace-nowrap transition-colors min-h-[44px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3v-8zm7-10h4v18h-4V3zm7 6h4v12h-4V9z"/></svg>
+          Overview &amp; Priority
+        </button>
+        <button data-tab="explorer" class="nav-tab flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors min-h-[44px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          City &amp; Zone Explorer
+        </button>
+        <button data-tab="simulator" class="nav-tab flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors min-h-[44px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          Live Unit Economics Simulator
+        </button>
+        <button data-tab="matrix" class="nav-tab flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors min-h-[44px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Decision Matrix / Next City Picker
+        </button>
+        <button data-tab="playbook" class="nav-tab flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors min-h-[44px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Playbook &amp; GitHub Notes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: OVERVIEW & PRIORITY                                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Executive KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Delhi NCR Baseline</p>
+          <p class="text-2xl sm:text-3xl font-black text-slate-900 mt-1.5">29</p>
+          <p class="text-xs text-slate-500 mt-1">~₹20 Cr/mo (~₹69L/outlet)</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">NCR Avg AOV &amp; Vol</p>
+          <p class="text-2xl sm:text-3xl font-black text-amber-600 mt-1.5">₹435</p>
+          <p class="text-xs text-slate-500 mt-1">~528 orders/day/outlet</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Dehradun Proof Point</p>
+          <p class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1.5">500–600</p>
+          <p class="text-xs text-slate-500 mt-1">orders/day • ~2 yrs maturity</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Break-Even / Repeat</p>
+          <p class="text-2xl sm:text-3xl font-black text-slate-900 mt-1.5">350 <span class="text-sm font-semibold text-slate-400">/day</span></p>
+          <p class="text-xs text-emerald-600 font-semibold mt-1">~55% live-cooked repeat</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm col-span-2 lg:col-span-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Filtered Pipeline</p>
+          <p class="text-2xl sm:text-3xl font-black text-indigo-600 mt-1.5" id="ovFilteredOutlets">65</p>
+          <p class="text-xs text-slate-500 mt-1" id="ovFilteredCities">11 markets (6.5–7 km rule)</p>
+        </div>
+      </div>
+
+      <!-- Zone & Metro Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="ovZoneFilters">
+          <span class="text-xs font-bold text-slate-500 mr-1 uppercase tracking-wider">Zone:</span>
+          <button data-zone="all" class="ov-zone-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900 text-white min-h-[36px]">All Zones</button>
+          <button data-zone="North" class="ov-zone-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]">North (Delhi Proximity)</button>
+          <button data-zone="West" class="ov-zone-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]">West</button>
+          <button data-zone="South" class="ov-zone-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]">South</button>
+          <button data-zone="Central" class="ov-zone-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]">Central</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2" id="ovTypeFilters">
+          <span class="text-xs font-bold text-slate-500 mr-1 uppercase tracking-wider">Type:</span>
+          <button data-type="all" class="ov-type-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-amber-600 text-white min-h-[36px]">All</button>
+          <button data-type="Metro" class="ov-type-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]">Metro</button>
+          <button data-type="Non-Metro" class="ov-type-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]">Non-Metro</button>
+        </div>
+      </div>
+
+      <!-- Charts & Phasing Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- City Readiness Ranking Chart -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">City Outlet Capacity &amp; Readiness Ranking</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Tap any city bar to jump directly to its micro-markets</p>
+            </div>
+            <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">Interactive</span>
+          </div>
+          <div class="relative flex-1 min-h-[340px]">
+            <canvas id="ovCityChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Delhi-Proximity Phasing Timeline -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Delhi-Proximity Phasing Roadmap</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Leveraging NCR brand equity &amp; supply chain first</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-amber-800 uppercase tracking-wider">Phase 1 • Months 1–6</span>
+                <span class="text-xs font-bold text-amber-700">15 new outlets</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-1">North Zone (Nearest-Neighbor)</p>
+              <p class="text-xs text-slate-600 mt-1">Chandigarh Tricity (5), Jaipur (5), Lucknow (4), Dehradun 2nd (1). Lowest CAC, identical palate, 1,200 sq ft Full Menu.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Phase 2 • Months 7–15</span>
+                <span class="text-xs font-bold text-slate-700">31 outlets</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-1">West Zone (High-AOV &amp; Pure Veg)</p>
+              <p class="text-xs text-slate-600 mt-1">Mumbai MMR (14), Pune (8), Ahmedabad (6), Surat (3). Compact Express in MMR cores + Flagship in Pune/Gujarat. Add Jain options.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-indigo-800 uppercase tracking-wider">Phase 3 • Months 13–21</span>
+                <span class="text-xs font-bold text-indigo-700">15 outlets</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-1">South Zone (IT &amp; Migrant Hubs)</p>
+              <p class="text-xs text-slate-600 mt-1">Bengaluru (10), Hyderabad (5). High cloud-kitchen maturity; displace Box8/EatFit frozen meals in IT/PG corridors.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider">Phase 4 • Months 18–24</span>
+                <span class="text-xs font-bold text-emerald-700">4 outlets</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-1">Central Zone (Pure-Veg Tier 2)</p>
+              <p class="text-xs text-slate-600 mt-1">Indore (4). Massive vegetarian snack frequency &amp; coaching/student hubs ideal for 1,200 sq ft Full Menu kitchens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CITY & ZONE EXPLORER                                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-explorer" class="tab-panel hidden space-y-5">
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-900">City &amp; Zone Explorer</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Select any of the 11 markets to inspect its micro-markets, recommended kitchen formats &amp; suggested infrastructure partners.</p>
+      </div>
+
+      <!-- Touch-Friendly City Selector Pills -->
+      <div id="explorerCityPills" class="flex flex-wrap gap-2"></div>
+
+      <!-- Selected City Detail Panel -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- City Banner -->
+        <div class="bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="expCityName" class="text-xl font-extrabold">Mumbai MMR</h3>
+              <span id="expCityBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-600 text-white">West • Metro</span>
+            </div>
+            <p id="expCitySummary" class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl"></p>
+          </div>
+          <div class="flex items-center gap-4 shrink-0">
+            <div class="text-center bg-slate-800 px-4 py-2.5 rounded-xl border border-slate-700">
+              <p class="text-[10px] font-semibold uppercase text-slate-400">Outlets</p>
+              <p id="expCityOutlets" class="text-xl font-black text-amber-400">14</p>
+            </div>
+            <div class="text-center bg-slate-800 px-4 py-2.5 rounded-xl border border-slate-700">
+              <p class="text-[10px] font-semibold uppercase text-slate-400">Target AOV</p>
+              <p id="expCityAov" class="text-xl font-black text-emerald-400">₹490</p>
+            </div>
+            <button onclick="openCityInSimulator()" class="px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-colors min-h-[44px]">
+              Simulate &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Segment Filters -->
+        <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative w-full md:max-w-sm">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <input id="expSearchInput" type="text" placeholder="Search micro-market, format, or partner..." class="w-full pl-9 pr-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500" />
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="expSegmentPills">
+            <button data-seg="all" class="exp-seg-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white min-h-[34px]">All</button>
+            <button data-seg="Office/IT" class="exp-seg-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 min-h-[34px]">Office/IT</button>
+            <button data-seg="Student/PG" class="exp-seg-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 min-h-[34px]">Student/PG</button>
+            <button data-seg="Pure-Veg Family" class="exp-seg-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 min-h-[34px]">Pure-Veg Family</button>
+            <button data-seg="Hybrid" class="exp-seg-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 min-h-[34px]">Hybrid</button>
+          </div>
+        </div>
+
+        <!-- Micro-Markets Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                <th class="px-4 py-3">#</th>
+                <th class="px-4 py-3">Zone / Micro-Market</th>
+                <th class="px-4 py-3">Primary Segment</th>
+                <th class="px-4 py-3">Recommended Format</th>
+                <th class="px-4 py-3">Suggested Partner</th>
+                <th class="px-4 py-3">Why It Fits</th>
+              </tr>
+            </thead>
+            <tbody id="expTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: LIVE UNIT ECONOMICS SIMULATOR                                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-simulator" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Live Unit Economics Simulator</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Select a city preset or drag any slider to stress-test the 10–12% listed-company net margin target.</p>
+        </div>
+        <button id="simResetBtn" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold self-start sm:self-auto min-h-[40px]">
+          Reset Preset
+        </button>
+      </div>
+
+      <!-- City Preset Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Load City Preset (auto-sets AOV, Rent &amp; Default Format)</p>
+        <div id="simCityPresets" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders & Format Toggle -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+          <!-- Kitchen Format Toggle -->
+          <div>
+            <p class="text-xs font-bold text-slate-700 mb-2">Kitchen Format Toggle</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="fmtFullBtn" class="p-3 rounded-xl border-2 text-left transition-all border-amber-500 bg-amber-50">
+                <p class="text-xs font-extrabold text-slate-900">1,200 sq ft Full Menu</p>
+                <p class="text-[10px] text-slate-600 mt-0.5">250+ items incl. Chinese • Higher CapEx</p>
+              </button>
+              <button id="fmtCompactBtn" class="p-3 rounded-xl border-2 text-left transition-all border-slate-200 bg-white hover:bg-slate-50">
+                <p class="text-xs font-extrabold text-slate-900">700–800 sq ft Express</p>
+                <p class="text-[10px] text-slate-600 mt-0.5">No Chinese • Lower Rent &amp; CapEx</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Orders -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Daily Orders per Outlet</span>
+              <span id="lblSimOrders" class="text-amber-600">450 orders/day</span>
+            </div>
+            <input type="range" id="rngOrders" min="200" max="700" step="10" value="450" />
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>200</span>
+              <span class="text-emerald-600 font-bold">▲ 350 Break-Even</span>
+              <span>700</span>
+            </div>
+          </div>
+
+          <!-- AOV -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Average Order Value (AOV)</span>
+              <span id="lblSimAov" class="text-slate-900">₹490</span>
+            </div>
+            <input type="range" id="rngAov" min="350" max="550" step="5" value="490" />
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>₹350</span>
+              <span>₹400 T2 | ₹445 Mid | ₹490 T1</span>
+              <span>₹550</span>
+            </div>
+          </div>
+
+          <!-- Direct App Share -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Direct App Order Share %</span>
+              <span id="lblSimDirect" class="text-emerald-600">15%</span>
+            </div>
+            <input type="range" id="rngDirect" min="5" max="45" step="1" value="15" />
+          </div>
+
+          <!-- Aggregator Commission -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Aggregator Commission %</span>
+              <span id="lblSimComm" class="text-slate-900">24%</span>
+            </div>
+            <input type="range" id="rngComm" min="18" max="28" step="0.5" value="24" />
+          </div>
+
+          <!-- Food Cost -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Food Cost %</span>
+              <span id="lblSimFood" class="text-slate-900">31%</span>
+            </div>
+            <input type="range" id="rngFood" min="26" max="36" step="0.5" value="31" />
+          </div>
+
+          <!-- Monthly Rent & Fixed OpEx Override -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Monthly Rent &amp; Fixed OpEx (₹ Lakhs)</span>
+              <span id="lblSimOpex" class="text-indigo-600">₹14.5 Lakhs</span>
+            </div>
+            <input type="range" id="rngOpex" min="6" max="24" step="0.5" value="14.5" />
+            <p class="text-[10px] text-slate-400">Includes rent, kitchen staff, utilities, packaging overhead &amp; commissary allocation.</p>
+          </div>
+        </div>
+
+        <!-- Live Outputs & Charts -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Monthly Revenue</p>
+              <p id="outSimRev" class="text-xl font-black text-slate-900 mt-1">₹66.2L</p>
+              <p id="outSimOrdersMo" class="text-[11px] text-slate-400 mt-0.5">13,500 orders/mo</p>
+            </div>
+            <div class="bg-white rounded-2xl border-2 p-4 shadow-sm transition-colors" id="marginCard">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Est. Net Margin %</p>
+              <p id="outSimMargin" class="text-xl font-black mt-1">11.4%</p>
+              <p id="outSimMarginBadge" class="text-[11px] font-semibold mt-0.5">On Target (10–12%)</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Est. Monthly Profit</p>
+              <p id="outSimProfit" class="text-xl font-black text-emerald-600 mt-1">₹7.5L</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">per outlet</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Aggregator Drag</p>
+              <p id="outSimAggDrag" class="text-xl font-black text-rose-600 mt-1">₹13.5L</p>
+              <p id="outSimAggPct" class="text-[11px] text-slate-400 mt-0.5">20.4% eff. of sales</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Break-Even Orders/Day</p>
+              <p id="outSimBE" class="text-xl font-black text-indigo-600 mt-1">310</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">orders/day needed</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Est. Payback Period</p>
+              <p id="outSimPayback" class="text-xl font-black text-amber-600 mt-1">6.0 mo</p>
+              <p id="outSimCapexLbl" class="text-[11px] text-slate-400 mt-0.5">CapEx: ₹45L</p>
+            </div>
+          </div>
+
+          <!-- Dual Charts -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+              <h3 class="text-xs font-bold text-slate-900 mb-2">Break-Even &amp; Profit Curve (₹L/mo)</h3>
+              <div class="relative flex-1 min-h-[240px]">
+                <canvas id="simCurveChart"></canvas>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+              <h3 class="text-xs font-bold text-slate-900 mb-2">Monthly P&amp;L Breakdown (₹ Lakhs)</h3>
+              <div class="relative flex-1 min-h-[240px]">
+                <canvas id="simWaterfallChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: DECISION MATRIX / NEXT CITY PICKER                             -->
+    <!-- ===================================================================== -->
+    <section id="tab-matrix" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Decision Matrix &amp; Next City Picker</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Adjust the priority weights below to dynamically re-rank all 11 cities based on what matters most to your CEO right now.</p>
+        </div>
+        <button id="matResetBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold self-start sm:self-auto min-h-[40px]">
+          Balanced Weights
+        </button>
+      </div>
+
+      <!-- Recommended Winner Callout -->
+      <div id="matWinnerCard" class="bg-gradient-to-r from-slate-900 via-slate-800 to-amber-900 text-white rounded-2xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-500 text-slate-900 mb-2">
+            ★ Recommended Next City
+          </span>
+          <h3 id="matWinnerName" class="text-2xl font-black">Chandigarh Tricity</h3>
+          <p id="matWinnerSub" class="text-xs sm:text-sm text-slate-300 mt-1">Top weighted fit score based on your current strategic priorities.</p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <div class="text-center bg-white/10 backdrop-blur px-5 py-3 rounded-xl border border-white/15">
+            <p class="text-[10px] uppercase font-bold text-amber-300">Fit Score</p>
+            <p id="matWinnerScore" class="text-3xl font-black">89</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Weight Sliders -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+          <h3 class="text-sm font-bold text-slate-900">Strategic Priority Weights (0–10)</h3>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Proximity to Delhi (Brand Equity)</span>
+              <span id="wLblProx" class="text-amber-600">8</span>
+            </div>
+            <input type="range" id="wProx" min="0" max="10" step="1" value="8" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">AOV &amp; Margin Cushion</span>
+              <span id="wLblAov" class="text-amber-600">7</span>
+            </div>
+            <input type="range" id="wAov" min="0" max="10" step="1" value="7" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Pure-Veg / Target Density</span>
+              <span id="wLblVeg" class="text-amber-600">9</span>
+            </div>
+            <input type="range" id="wVeg" min="0" max="10" step="1" value="9" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Low Rental / CapEx Risk</span>
+              <span id="wLblRisk" class="text-amber-600">8</span>
+            </div>
+            <input type="range" id="wRisk" min="0" max="10" step="1" value="8" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">Student / Office Repeat Potential</span>
+              <span id="wLblRepeat" class="text-amber-600">8</span>
+            </div>
+            <input type="range" id="wRepeat" min="0" max="10" step="1" value="8" />
+          </div>
+        </div>
+
+        <!-- Live Ranked Leaderboard -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                  <th class="px-4 py-3">Rank</th>
+                  <th class="px-4 py-3">City</th>
+                  <th class="px-4 py-3">Zone / Type</th>
+                  <th class="px-4 py-3 text-center">Outlets</th>
+                  <th class="px-4 py-3 text-center">Target AOV</th>
+                  <th class="px-4 py-3 w-48">Weighted Fit Score</th>
+                </tr>
+              </thead>
+              <tbody id="matTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PLAYBOOK & GITHUB NOTES                                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-playbook" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Dual Format Strategy -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">1. Dual-Format Kitchen Strategy</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <p class="font-extrabold text-amber-900">1,200 sq ft Full Menu</p>
+              <p class="text-amber-800 mt-1">250+ SKUs: Tandoor, Dal Makhani, Paneer, Chaap, <strong>+ Indo-Chinese, Momos &amp; Rolls</strong>. Best for Tier-2 hubs &amp; lower-rent metro suburbs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-extrabold text-slate-900">700–800 sq ft Compact Express</p>
+              <p class="text-slate-600 mt-1">Core high-margin line (<strong>No Chinese</strong>). Cuts CapEx, exhaust complexity &amp; rent in prime Mumbai/Bengaluru cores.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.5-7 km Spacing Rule Visual -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">2. The 6.5–7 km Cannibalization Rule</h3>
+            <p class="text-xs text-slate-600 mt-1">Each kitchen covers a ~3.25–3.5 km primary delivery radius, protecting sub-35-minute delivery SLAs while preventing aggregator overlap.</p>
+          </div>
+          <div class="mt-3 flex items-center justify-center bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <svg viewBox="0 0 360 110" class="w-full max-w-sm h-auto">
+              <circle cx="95" cy="55" r="46" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="265" cy="55" r="46" fill="#e0e7ff" fill-opacity="0.7" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="95" cy="55" r="6" fill="#d97706"/>
+              <circle cx="265" cy="55" r="6" fill="#4f46e5"/>
+              <line x1="101" y1="55" x2="259" y2="55" stroke="#0f172a" stroke-width="2"/>
+              <rect x="142" y="42" width="76" height="24" rx="12" fill="#0f172a"/>
+              <text x="180" y="58" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">6.5–7 km</text>
+              <text x="95" y="106" text-anchor="middle" fill="#92400e" font-size="10" font-weight="700">Kitchen A (3.3 km rad)</text>
+              <text x="265" y="106" text-anchor="middle" fill="#3730a3" font-size="10" font-weight="700">Kitchen B (3.3 km rad)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Live-Cooked Positioning -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">3. Live-Cooked vs. Frozen Competitors</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Brands like <strong>Box8</strong> and <strong>EatFit</strong> rely heavily on centralized reheated/frozen bases. Calling out <strong>“100% Live-Cooked Fresh • Zero Frozen Gravies”</strong> on Zomato/Swiggy banners and packaging sleeves sustains our <strong>~55% repeat rate</strong> and wins 3–4 weekly meals from solo renters, students, and IT employees.
+          </p>
+        </div>
+
+        <!-- Listed-Company Guardrails -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">4. Public-Listed Risk Guardrails (10–12% Margin)</h3>
+          <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+            <li>Enter high-rent Tier-1 cores via managed partners first before signing standalone 1,200 sq ft leases.</li>
+            <li>Track break-even in <strong>rupees and orders</strong> (~350/day baseline).</li>
+            <li>Migrate repeat users to the direct ordering app: every <strong>10% shift</strong> saves ~2% EBITDA directly.</li>
+            <li>Deploy 1 central commissary in any city planned for 4+ outlets to protect consistency and margins.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Managed Cloud Kitchen Partners Directory -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3">Cloud Kitchen Infrastructure Partners Directory</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Kitchens@</p>
+            <p class="text-slate-500 mt-1">Bengaluru, Hyderabad, Mumbai, Pune. Plug-and-play Compact Express pods.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Kytchens</p>
+            <p class="text-slate-500 mt-1">Mumbai / MMR specialist for low-risk hyperlocal pod validation.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Skope Kitchens</p>
+            <p class="text-slate-500 mt-1">Tech-enabled multi-city shells with ready gas, power &amp; exhaust.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Cloud KitchenAdda</p>
+            <p class="text-slate-500 mt-1">No-brokerage discovery for standalone 1,200 sq ft Tier-2 shells.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Rebel / Curefoods</p>
+            <p class="text-slate-500 mt-1">Optional dark-kitchen licensing alliances across 70+ cities.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GitHub Pages Hosting Notes -->
+      <div class="bg-slate-900 text-slate-200 rounded-2xl p-5 shadow-sm text-xs space-y-2">
+        <h3 class="text-sm font-bold text-white">GitHub Pages Hosting Instructions (Zero Backend)</h3>
+        <ol class="list-decimal pl-5 space-y-1 text-slate-300">
+          <li>Create a new GitHub repository (e.g., <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">punjabi-angithi-expansion</code>).</li>
+          <li>Save this file as <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">index.html</code> and upload/push it to the <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">main</code> branch.</li>
+          <li>Go to <strong>Settings &rarr; Pages &rarr; Source</strong>, select <strong>Deploy from a branch (main / root)</strong>, and click Save.</li>
+          <li>Your interactive CEO dashboard will be live within 60 seconds with full mobile &amp; tablet touch support.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white py-3.5 px-4 sm:px-6 lg:px-8 mt-auto no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span>Punjabi Angithi • Pan-India Expansion Strategy &amp; Live Simulator</span>
+      <span>Self-contained single-file app • GitHub Pages ready</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT ENGINE                                                         -->
+  <!-- ========================================================================= -->
+  <script>
+    // MASTER DATASET: 11 MARKETS (65 NEW/PROPOSED + 1 EXISTING DEHRADUN = 66 TOTAL LISTED ZONES)
+    const CITIES = [
+      {
+        id: 'mumbai', name: 'Mumbai MMR', zone: 'West', type: 'Metro', outlets: 14, defaultAov: 490, defaultFormat: 'compact', defaultOpex: 16.0,
+        summary: 'Highest AOV tolerance in India with deep pure-veg/Jain spending power. Use Compact Express (no Chinese) in prime cores and Full Menu in suburbs.',
+        scores: { prox: 4, aov: 10, veg: 9, risk: 3, repeat: 9 },
+        markets: [
+          { name: 'Andheri West', seg: 'Hybrid', fmt: '700–800 sq ft Express', partner: 'Kytchens / Kitchens@', why: 'Peak delivery density; strong late-night & weekend ₹500+ combos.' },
+          { name: 'Andheri East / Marol / Chakala', seg: 'Office/IT', fmt: '700–800 sq ft Express', partner: 'Kytchens / Skope', why: 'Corporate offices & MIDC; weekday lunch thalis displace frozen brands.' },
+          { name: 'Powai / Chandivali', seg: 'Hybrid', fmt: '700–800 sq ft Express', partner: 'Kitchens@', why: 'Affluent North Indian-heavy hub with high repeat rates.' },
+          { name: 'Bandra West / Khar', seg: 'Hybrid', fmt: '700–800 sq ft Express', partner: 'Kytchens', why: 'Top spending capacity; strong appetite for premium chaap & tandoor.' },
+          { name: 'Lower Parel / Worli / Dadar', seg: 'Office/IT', fmt: '700–800 sq ft Express', partner: 'Kytchens / Skope', why: 'Kamala Mills corporate lunches + pure-veg Dadar residential dinners.' },
+          { name: 'Goregaon East / Malad West', seg: 'Hybrid', fmt: '700–800 sq ft Express', partner: 'Kitchens@', why: 'Mindspace IT parks + strong Jain/Gujarati evening family demand.' },
+          { name: 'Borivali / Kandivali West', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Dense Gujarati/Marwari/Jain belt ideal for 500/1000ml thalis.' },
+          { name: 'Ghatkopar / Chembur', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'High-AOV family ordering and strong preference for North Indian gravies.' },
+          { name: 'Mulund / Bhandup West', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Mid-high income families underserved by branded live kitchens.' },
+          { name: 'Thane West', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Skope / Direct Lease', why: 'Lower rentals than Mumbai proper with very high residential density.' },
+          { name: 'Navi Mumbai (Vashi / Sanpada)', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@ / Direct', why: 'Central commercial + family node with balanced lunch/dinner curve.' },
+          { name: 'Navi Mumbai (Kharghar / Belapur)', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Dense student/hostel ecosystem mirroring Dehradun/Mohali.' },
+          { name: 'Kalyan / Dombivli', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'High-density residential with lower cloud kitchen competition.' },
+          { name: 'Mira Road / Bhayandar', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Heavy pure-veg/North Indian belt underserved by national brands.' }
+        ]
+      },
+      {
+        id: 'bengaluru', name: 'Bengaluru', zone: 'South', type: 'Metro', outlets: 10, defaultAov: 490, defaultFormat: 'compact', defaultOpex: 15.0,
+        summary: 'India’s largest cloud-kitchen ecosystem with massive North Indian migrant & IT PG demand.',
+        scores: { prox: 3, aov: 10, veg: 7, risk: 4, repeat: 10 },
+        markets: [
+          { name: 'Koramangala', seg: 'Student/PG', fmt: '700–800 sq ft Express', partner: 'Kitchens@', why: 'Startups, PGs & solo renters; replaces Box8/EatFit frozen meals.' },
+          { name: 'Indiranagar', seg: 'Hybrid', fmt: '700–800 sq ft Express', partner: 'Kitchens@', why: 'Affluent professionals & nightlife; high AOV tolerance.' },
+          { name: 'HSR Layout', seg: 'Hybrid', fmt: '700–800 sq ft Express', partner: 'Kitchens@ / Curefoods', why: 'Top vegetarian-friendly delivery density in Bengaluru.' },
+          { name: 'Bellandur / Sarjapur Rd', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@', why: 'EcoWorld/RMZ IT corridors + gated society family dinners.' },
+          { name: 'Whitefield', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Skope / Kitchens@', why: 'Large North Indian IT family base; strong weekend ₹490+ combos.' },
+          { name: 'Marathahalli / Brookefield', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@', why: 'Dense PG population ideal for single-meal everyday thalis.' },
+          { name: 'Electronic City', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Lower rents + massive campus lunch volume displacing tiffin boxes.' },
+          { name: 'Jayanagar / JP Nagar', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Traditional South Bengaluru veg stronghold craving North Indian.' },
+          { name: 'Hebbal / Manyata Tech Park', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@', why: 'Weekday corporate lunch thalis + North Bengaluru apartments.' },
+          { name: 'Yelahanka / Malleshwaram', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Northern universities & established veg neighborhoods.' }
+        ]
+      },
+      {
+        id: 'pune', name: 'Pune', zone: 'West', type: 'Metro', outlets: 8, defaultAov: 445, defaultFormat: 'full', defaultOpex: 11.5,
+        summary: 'Combines IT/office thali demand with Dehradun-style student/PG density at lower rentals than Mumbai.',
+        scores: { prox: 4, aov: 8, veg: 8, risk: 7, repeat: 9 },
+        markets: [
+          { name: 'Hinjewadi / Wakad', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@ / Direct', why: 'Massive IT hub; heavy weekday lunch thalis & bachelor repeats.' },
+          { name: 'Baner / Balewadi', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@', why: 'Affluent IT families & startups with strong ₹445+ AOV appetite.' },
+          { name: 'Kharadi / Wagholi', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Skope / Direct', why: 'EON IT Park & migrant corridor with high evening velocity.' },
+          { name: 'Viman Nagar / Kalyani Nagar', seg: 'Student/PG', fmt: '700–800 sq ft Express', partner: 'Kitchens@', why: 'Symbiosis student belt & expats; high repeat & AOV tolerance.' },
+          { name: 'Kothrud / Karve Nagar', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Dense student & pure-veg family hub preferring North Indian.' },
+          { name: 'Hadapsar / Magarpatta', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Skope / Direct', why: 'Self-contained IT township with steady all-day order curve.' },
+          { name: 'Pimpri-Chinchwad (PCMC)', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Industrial + residential volume with low rentals.' },
+          { name: 'Kondhwa / Wanowrie', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Good residential density for evening snacks, rolls & combos.' }
+        ]
+      },
+      {
+        id: 'tricity', name: 'Chandigarh Tricity', zone: 'North', type: 'Non-Metro', outlets: 5, defaultAov: 400, defaultFormat: 'full', defaultOpex: 9.0,
+        summary: 'Direct cultural & taste match with Delhi NCR—minimal education needed for chaap, dal makhani & tandoor.',
+        scores: { prox: 10, aov: 6, veg: 8, risk: 9, repeat: 9 },
+        markets: [
+          { name: 'Chandigarh Sec 17/22 & 34/35', seg: 'Office/IT', fmt: '700–800 sq ft Express', partner: 'Direct Lease', why: 'High daytime office & coaching hub lunch demand.' },
+          { name: 'Mohali Phase 7 / Sec 70', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'IT Park, PGs & dense migrant belt with high repeat frequency.' },
+          { name: 'Kharar / Landran', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Direct Dehradun replica: massive university/PG corridor.' },
+          { name: 'Zirakpur', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Fast-growing high-density apartments with family ordering.' },
+          { name: 'Panchkula Sec 11/20', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Direct Lease', why: 'Affluent pure-veg households with Punjabi palate affinity.' }
+        ]
+      },
+      {
+        id: 'ahmedabad', name: 'Ahmedabad & Gandhinagar', zone: 'West', type: 'Metro', outlets: 6, defaultAov: 410, defaultFormat: 'full', defaultOpex: 9.5,
+        summary: 'India’s strongest pure-veg family stronghold. Prominent Jain-friendly options unlock 15–20% upside.',
+        scores: { prox: 5, aov: 7, veg: 10, risk: 8, repeat: 7 },
+        markets: [
+          { name: 'SG Highway / Bodakdev / Prahlad Nagar', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Skope / Direct', why: 'Affluent corporate & high-AOV pure-veg/Jain family hub.' },
+          { name: 'Navrangpura / Satellite', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Coaching hubs & pure-veg households with all-day demand.' },
+          { name: 'Bopal / South Bopal', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'High-density gated societies with strong evening family orders.' },
+          { name: 'Gota / Chandkheda', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Fast-growing young family corridor with combo adoption.' },
+          { name: 'Maninagar', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Direct Lease', why: 'Traditional pure-veg stronghold with loyal dinner ordering.' },
+          { name: 'Gandhinagar (Kudasan / Infocity)', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'IT + university corridor balancing lunch thalis and dinners.' }
+        ]
+      },
+      {
+        id: 'surat', name: 'Surat', zone: 'West', type: 'Non-Metro', outlets: 3, defaultAov: 400, defaultFormat: 'full', defaultOpex: 8.5,
+        summary: 'High disposable income and pure-veg family ordering behavior; Jain-friendly edge essential.',
+        scores: { prox: 4, aov: 7, veg: 10, risk: 9, repeat: 6 },
+        markets: [
+          { name: 'Vesu / Piplod', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Direct Lease', why: 'Top disposable income; heavy weekend family combo demand.' },
+          { name: 'Adajan / Pal', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Dense pure-veg belt underserved by Delhi-style tandoor & chaap.' },
+          { name: 'Athwa / City Light', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Premium commercial & residential mix with evening snack velocity.' }
+        ]
+      },
+      {
+        id: 'hyderabad', name: 'Hyderabad', zone: 'South', type: 'Metro', outlets: 5, defaultAov: 445, defaultFormat: 'compact', defaultOpex: 11.5,
+        summary: 'Focused strictly on the IT & North Indian migrant corridor where pure-veg thalis thrive.',
+        scores: { prox: 3, aov: 8, veg: 6, risk: 7, repeat: 8 },
+        markets: [
+          { name: 'HITEC City / Madhapur', seg: 'Office/IT', fmt: '700–800 sq ft Express', partner: 'Kitchens@', why: 'Dense IT workforce craving live-cooked North Indian lunch thalis.' },
+          { name: 'Gachibowli', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@', why: 'Financial district & corporate hub with strong ₹445+ AOV.' },
+          { name: 'Kondapur', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Kitchens@', why: 'Large North Indian migrant residential hub with high repeats.' },
+          { name: 'Banjara / Jubilee Hills', seg: 'Pure-Veg Family', fmt: '700–800 sq ft Express', partner: 'Skope / Kitchens@', why: 'Affluent pocket with appetite for premium pure-veg platters.' },
+          { name: 'Kukatpally', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'High residential & student density driving all-day volume.' }
+        ]
+      },
+      {
+        id: 'jaipur', name: 'Jaipur', zone: 'North', type: 'Non-Metro', outlets: 5, defaultAov: 400, defaultFormat: 'full', defaultOpex: 8.5,
+        summary: 'Pure-veg stronghold with natural Delhi NCR spillover and growing student corridors.',
+        scores: { prox: 9, aov: 6, veg: 10, risk: 9, repeat: 8 },
+        markets: [
+          { name: 'Vaishali Nagar', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Direct Lease', why: 'Affluent family belt favoring rich North Indian gravies.' },
+          { name: 'Malviya Nagar', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Malls, offices & apartments driving balanced order curve.' },
+          { name: 'Mansarovar', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'High-density residential colony with strong pure-veg demand.' },
+          { name: 'C-Scheme / Civil Lines', seg: 'Office/IT', fmt: '700–800 sq ft Express', partner: 'Direct Lease', why: 'Prime commercial core; compact box keeps rentals controlled.' },
+          { name: 'Jagatpura', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Fast-growing university & student belt mirroring Dehradun.' }
+        ]
+      },
+      {
+        id: 'indore', name: 'Indore', zone: 'Central', type: 'Non-Metro', outlets: 4, defaultAov: 400, defaultFormat: 'full', defaultOpex: 8.0,
+        summary: 'Massive vegetarian foodie hub with high delivery frequency and strong coaching/student density.',
+        scores: { prox: 6, aov: 5, veg: 10, risk: 9, repeat: 8 },
+        markets: [
+          { name: 'Vijay Nagar', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Direct Lease', why: 'IT, commercial & modern residential core with highest city AOV.' },
+          { name: 'Palasia', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Central affluent hub with strong evening combo & snack volume.' },
+          { name: 'Bhawarkua', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Massive coaching & student hub for everyday meals & rolls.' },
+          { name: 'Nipania / Super Corridor', seg: 'Office/IT', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Expanding IT & apartment belt underserved by branded kitchens.' }
+        ]
+      },
+      {
+        id: 'lucknow', name: 'Lucknow', zone: 'North', type: 'Non-Metro', outlets: 4, defaultAov: 400, defaultFormat: 'full', defaultOpex: 8.5,
+        summary: 'Rapidly growing aggregator market with strong North Indian family dining habits.',
+        scores: { prox: 8, aov: 5, veg: 8, risk: 9, repeat: 7 },
+        markets: [
+          { name: 'Gomti Nagar', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Direct Lease', why: 'IT offices & affluent families driving ₹400+ dinner combos.' },
+          { name: 'Aliganj', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Dense established residential belt with steady pure-veg demand.' },
+          { name: 'Hazratganj / Mahanagar', seg: 'Office/IT', fmt: '700–800 sq ft Express', partner: 'Direct Lease', why: 'Central commercial hub suited for weekday lunch thalis.' },
+          { name: 'Indira Nagar', seg: 'Pure-Veg Family', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'High family & student density with strong repeat potential.' }
+        ]
+      },
+      {
+        id: 'dehradun', name: 'Dehradun', zone: 'North', type: 'Non-Metro', outlets: 2, defaultAov: 400, defaultFormat: 'full', defaultOpex: 7.5,
+        summary: 'Proven Tier-2 flagship hitting 500–600 orders/day. Add 2nd outlet 6.5–7 km away to protect SLAs.',
+        scores: { prox: 10, aov: 6, veg: 9, risk: 10, repeat: 10 },
+        markets: [
+          { name: 'Rajpur Rd / Hathibarkala (Existing)', seg: 'Hybrid', fmt: '1,200 sq ft Full Menu', partner: 'Owned (Existing)', why: 'Existing proof point delivering 500–600 orders/day (~2 yrs maturity).' },
+          { name: 'Patel Nagar / GMS Rd or Premnagar (Proposed 2nd)', seg: 'Student/PG', fmt: '1,200 sq ft Full Menu', partner: 'Cloud KitchenAdda', why: 'Isolates student/west belt 6.5–7 km away to cut delivery time & avoid cannibalization.' }
+        ]
+      }
+    ];
+
+    // APP STATE
+    const state = {
+      ovZone: 'all',
+      ovType: 'all',
+      expCityId: 'mumbai',
+      expSeg: 'all',
+      expSearch: '',
+      sim: {
+        cityId: 'mumbai',
+        format: 'compact', // 'full' (45L) or 'compact' (32L)
+        orders: 450,
+        aov: 490,
+        directPct: 15,
+        commPct: 24,
+        foodPct: 31,
+        opex: 16.0
+      },
+      weights: { prox: 8, aov: 7, veg: 9, risk: 8, repeat: 8 }
+    };
+
+    let charts = { ov: null, curve: null, waterfall: null };
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'nav-tab flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-amber-500 text-amber-400 whitespace-nowrap transition-colors min-h-[44px]'
+          : 'nav-tab flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors min-h-[44px]';
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `tab-${tabId}`);
+      });
+      if (tabId === 'overview') renderOverviewChart();
+      if (tabId === 'simulator') updateSimulator();
+    }
+
+    // =========================================================================
+    // TAB 1: OVERVIEW & PRIORITY
+    // =========================================================================
+    function getFilteredOverviewCities() {
+      return CITIES.filter(c => {
+        const zOk = state.ovZone === 'all' || c.zone === state.ovZone;
+        const tOk = state.ovType === 'all' || c.type === state.ovType;
+        return zOk && tOk;
+      }).sort((a, b) => b.outlets - a.outlets);
+    }
+
+    function renderOverview() {
+      const list = getFilteredOverviewCities();
+      const totalOutlets = list.reduce((s, c) => s + c.outlets, 0);
+      document.getElementById('ovFilteredOutlets').textContent = totalOutlets;
+      document.getElementById('ovFilteredCities').textContent = `${list.length} ${list.length === 1 ? 'market' : 'markets'} (6.5–7 km rule)`;
+      renderOverviewChart();
+    }
+
+    function renderOverviewChart() {
+      const list = getFilteredOverviewCities();
+      const ctx = document.getElementById('ovCityChart').getContext('2d');
+      if (charts.ov) charts.ov.destroy();
+
+      charts.ov = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: list.map(c => c.name),
+          datasets: [{
+            label: 'Outlets',
+            data: list.map(c => c.outlets),
+            backgroundColor: list.map(c => c.type === 'Metro' ? '#d97706' : '#0f172a'),
+            borderRadius: 6,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, els) => {
+            if (els.length > 0) {
+              state.expCityId = list[els[0].index].id;
+              renderExplorer();
+              switchTab('explorer');
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: { label: c => ` ${c.raw} outlets (tap to view zones)` }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { stepSize: 2 } },
+            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#334155' } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 2: CITY & ZONE EXPLORER
+    // =========================================================================
+    function segBadge(seg) {
+      if (seg === 'Office/IT') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      if (seg === 'Student/PG') return 'bg-amber-50 text-amber-800 border-amber-200';
+      if (seg === 'Pure-Veg Family') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function renderExplorer() {
+      const pills = document.getElementById('explorerCityPills');
+      pills.innerHTML = CITIES.map(c => {
+        const active = c.id === state.expCityId;
+        return `<button onclick="selectExplorerCity('${c.id}')" class="px-3.5 py-2 rounded-full text-xs font-bold transition-all min-h-[38px] ${
+          active ? 'bg-amber-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+        }">${c.name} <span class="opacity-75">(${c.outlets})</span></button>`;
+      }).join('');
+
+      const city = CITIES.find(c => c.id === state.expCityId) || CITIES[0];
+      document.getElementById('expCityName').textContent = city.name;
+      document.getElementById('expCityBadge').textContent = `${city.zone} • ${city.type}`;
+      document.getElementById('expCitySummary').textContent = city.summary;
+      document.getElementById('expCityOutlets').textContent = city.outlets;
+      document.getElementById('expCityAov').textContent = `₹${city.defaultAov}`;
+
+      const q = state.expSearch.toLowerCase();
+      const rows = city.markets.filter(m => {
+        const sOk = state.expSeg === 'all' || m.seg === state.expSeg;
+        const qOk = !q || m.name.toLowerCase().includes(q) || m.fmt.toLowerCase().includes(q) || m.partner.toLowerCase().includes(q) || m.why.toLowerCase().includes(q);
+        return sOk && qOk;
+      });
+
+      const tbody = document.getElementById('expTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400">No micro-markets match your filter.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map((m, i) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-4 py-3 font-semibold text-slate-400">${i + 1}</td>
+          <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">${m.name}</td>
+          <td class="px-4 py-3"><span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${segBadge(m.seg)} whitespace-nowrap">${m.seg}</span></td>
+          <td class="px-4 py-3 text-slate-700 font-medium whitespace-nowrap">${m.fmt}</td>
+          <td class="px-4 py-3 text-indigo-700 font-semibold whitespace-nowrap">${m.partner}</td>
+          <td class="px-4 py-3 text-slate-600 min-w-[220px]">${m.why}</td>
+        </tr>
+      `).join('');
+    }
+
+    function selectExplorerCity(id) {
+      state.expCityId = id;
+      renderExplorer();
+    }
+
+    function openCityInSimulator() {
+      loadSimCityPreset(state.expCityId);
+      switchTab('simulator');
+    }
+
+    // =========================================================================
+    // TAB 3: LIVE UNIT ECONOMICS SIMULATOR
+    // =========================================================================
+    function renderSimPresets() {
+      const container = document.getElementById('simCityPresets');
+      container.innerHTML = CITIES.map(c => {
+        const active = c.id === state.sim.cityId;
+        return `<button onclick="loadSimCityPreset('${c.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all min-h-[34px] ${
+          active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }">${c.name}</button>`;
+      }).join('');
+    }
+
+    function loadSimCityPreset(cityId) {
+      const city = CITIES.find(c => c.id === cityId);
+      if (!city) return;
+      state.sim.cityId = city.id;
+      state.sim.aov = city.defaultAov;
+      state.sim.format = city.defaultFormat;
+      state.sim.opex = city.defaultOpex;
+      state.sim.orders = 450;
+      state.sim.directPct = 15;
+      state.sim.commPct = 24;
+      state.sim.foodPct = 31;
+
+      document.getElementById('rngOrders').value = state.sim.orders;
+      document.getElementById('rngAov').value = state.sim.aov;
+      document.getElementById('rngDirect').value = state.sim.directPct;
+      document.getElementById('rngComm').value = state.sim.commPct;
+      document.getElementById('rngFood').value = state.sim.foodPct;
+      document.getElementById('rngOpex').value = state.sim.opex;
+
+      renderSimPresets();
+      updateFormatButtons();
+      updateSimulator();
+    }
+
+    function updateFormatButtons() {
+      const fullBtn = document.getElementById('fmtFullBtn');
+      const cmpBtn = document.getElementById('fmtCompactBtn');
+      if (state.sim.format === 'full') {
+        fullBtn.className = 'p-3 rounded-xl border-2 text-left transition-all border-amber-500 bg-amber-50';
+        cmpBtn.className = 'p-3 rounded-xl border-2 text-left transition-all border-slate-200 bg-white hover:bg-slate-50';
+      } else {
+        cmpBtn.className = 'p-3 rounded-xl border-2 text-left transition-all border-amber-500 bg-amber-50';
+        fullBtn.className = 'p-3 rounded-xl border-2 text-left transition-all border-slate-200 bg-white hover:bg-slate-50';
+      }
+    }
+
+    function calcSim(ordersPerDay = state.sim.orders) {
+      const { aov, directPct, commPct, foodPct, opex, format } = state.sim;
+      const capex = format === 'full' ? 45 : 32; // Lakhs
+      const monthlyOrders = ordersPerDay * 30;
+      const revL = (monthlyOrders * aov) / 100000;
+      const aggShare = (100 - directPct) / 100;
+      const effCommPct = aggShare * commPct;
+      const aggDragL = revL * (effCommPct / 100);
+      const foodCostL = revL * (foodPct / 100);
+      const profitL = revL - foodCostL - aggDragL - opex;
+      const marginPct = revL > 0 ? (profitL / revL) * 100 : 0;
+
+      // Break-even orders/day
+      const contribPerOrder = aov * (1 - foodPct / 100 - effCommPct / 100);
+      const beOrdersDay = contribPerOrder > 0 ? Math.ceil((opex * 100000) / (contribPerOrder * 30)) : 999;
+      const paybackMo = profitL > 0 ? capex / profitL : null;
+
+      return { monthlyOrders, revL, aggDragL, effCommPct, foodCostL, opex, profitL, marginPct, beOrdersDay, paybackMo, capex };
+    }
+
+    function updateSimulator() {
+      const s = state.sim;
+      document.getElementById('lblSimOrders').textContent = `${s.orders} orders/day`;
+      document.getElementById('lblSimAov').textContent = `₹${s.aov}`;
+      document.getElementById('lblSimDirect').textContent = `${s.directPct}%`;
+      document.getElementById('lblSimComm').textContent = `${s.commPct}%`;
+      document.getElementById('lblSimFood').textContent = `${s.foodPct}%`;
+      document.getElementById('lblSimOpex').textContent = `₹${s.opex.toFixed(1)} Lakhs`;
+
+      const r = calcSim(s.orders);
+      document.getElementById('outSimRev').textContent = `₹${r.revL.toFixed(1)}L`;
+      document.getElementById('outSimOrdersMo').textContent = `${r.monthlyOrders.toLocaleString('en-IN')} orders/mo`;
+
+      const mCard = document.getElementById('marginCard');
+      const mVal = document.getElementById('outSimMargin');
+      const mBadge = document.getElementById('outSimMarginBadge');
+      mVal.textContent = `${r.marginPct.toFixed(1)}%`;
+
+      if (r.marginPct >= 10) {
+        mCard.className = 'bg-emerald-50 rounded-2xl border-2 border-emerald-400 p-4 shadow-sm transition-colors';
+        mVal.className = 'text-xl font-black text-emerald-700 mt-1';
+        mBadge.className = 'text-[11px] font-bold text-emerald-700 mt-0.5';
+        mBadge.textContent = r.marginPct >= 12 ? 'Above Target (>12%)' : 'In Target Band (10–12%)';
+      } else if (r.marginPct >= 5) {
+        mCard.className = 'bg-amber-50 rounded-2xl border-2 border-amber-400 p-4 shadow-sm transition-colors';
+        mVal.className = 'text-xl font-black text-amber-700 mt-1';
+        mBadge.className = 'text-[11px] font-bold text-amber-700 mt-0.5';
+        mBadge.textContent = 'Watch Band (5–10%)';
+      } else {
+        mCard.className = 'bg-rose-50 rounded-2xl border-2 border-rose-400 p-4 shadow-sm transition-colors';
+        mVal.className = 'text-xl font-black text-rose-700 mt-1';
+        mBadge.className = 'text-[11px] font-bold text-rose-700 mt-0.5';
+        mBadge.textContent = 'Below Floor (<5%)';
+      }
+
+      const pEl = document.getElementById('outSimProfit');
+      pEl.textContent = `₹${r.profitL.toFixed(1)}L`;
+      pEl.className = `text-xl font-black mt-1 ${r.profitL >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      document.getElementById('outSimAggDrag').textContent = `₹${r.aggDragL.toFixed(1)}L`;
+      document.getElementById('outSimAggPct').textContent = `${r.effCommPct.toFixed(1)}% eff. of sales`;
+      document.getElementById('outSimBE').textContent = r.beOrdersDay < 999 ? r.beOrdersDay : 'N/A';
+      document.getElementById('outSimPayback').textContent = r.paybackMo && r.paybackMo < 120 ? `${r.paybackMo.toFixed(1)} mo` : 'N/A';
+      document.getElementById('outSimCapexLbl').textContent = `CapEx: ₹${r.capex}L (${s.format === 'full' ? '1,200' : '750'} sq ft)`;
+
+      renderSimCharts(r);
+    }
+
+    function renderSimCharts(r) {
+      // 1. Profit Curve
+      const labels = [200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700];
+      const profits = labels.map(o => Number(calcSim(o).profitL.toFixed(2)));
+      const ctx1 = document.getElementById('simCurveChart').getContext('2d');
+      if (charts.curve) charts.curve.destroy();
+
+      charts.curve = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: labels.map(String),
+          datasets: [
+            {
+              label: 'Net Profit (₹L/mo)',
+              data: profits,
+              borderColor: '#059669',
+              backgroundColor: 'rgba(5, 150, 105, 0.12)',
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.25,
+              pointRadius: labels.map(l => l === state.sim.orders ? 7 : l === 350 ? 5 : 2.5),
+              pointBackgroundColor: labels.map(l => l === state.sim.orders ? '#d97706' : l === 350 ? '#0f172a' : '#059669'),
+              pointBorderColor: '#fff',
+              pointBorderWidth: 1.5
+            },
+            {
+              label: 'Break-Even',
+              data: labels.map(() => 0),
+              borderColor: '#94a3b8',
+              borderDash: [4, 4],
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+            y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      // 2. P&L Breakdown Bar Chart
+      const ctx2 = document.getElementById('simWaterfallChart').getContext('2d');
+      if (charts.waterfall) charts.waterfall.destroy();
+
+      charts.waterfall = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['Revenue', 'Food Cost', 'Agg. Drag', 'Rent/OpEx', 'Net Profit'],
+          datasets: [{
+            data: [
+              Number(r.revL.toFixed(1)),
+              Number(r.foodCostL.toFixed(1)),
+              Number(r.aggDragL.toFixed(1)),
+              Number(r.opex.toFixed(1)),
+              Number(r.profitL.toFixed(1))
+            ],
+            backgroundColor: ['#0f172a', '#f59e0b', '#e11d48', '#6366f1', r.profitL >= 0 ? '#059669' : '#dc2626'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } },
+            y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 4: DECISION MATRIX / NEXT CITY PICKER
+    // =========================================================================
+    function renderMatrix() {
+      const w = state.weights;
+      document.getElementById('wLblProx').textContent = w.prox;
+      document.getElementById('wLblAov').textContent = w.aov;
+      document.getElementById('wLblVeg').textContent = w.veg;
+      document.getElementById('wLblRisk').textContent = w.risk;
+      document.getElementById('wLblRepeat').textContent = w.repeat;
+
+      const totalW = (w.prox + w.aov + w.veg + w.risk + w.repeat) || 1;
+      const ranked = CITIES.map(c => {
+        const s = c.scores;
+        const score = Math.round(((s.prox * w.prox + s.aov * w.aov + s.veg * w.veg + s.risk * w.risk + s.repeat * w.repeat) / (totalW * 10)) * 100);
+        return { ...c, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const winner = ranked[0];
+      document.getElementById('matWinnerName').textContent = winner.name;
+      document.getElementById('matWinnerScore').textContent = winner.score;
+      document.getElementById('matWinnerSub').textContent = `${winner.zone} Zone (${winner.type}) • ${winner.outlets} outlets • ₹${winner.defaultAov} target AOV`;
+
+      document.getElementById('matTableBody').innerHTML = ranked.map((c, idx) => `
+        <tr class="hover:bg-slate-50 transition-colors ${idx === 0 ? 'bg-amber-50/60' : ''}">
+          <td class="px-4 py-3 font-black ${idx === 0 ? 'text-amber-600' : 'text-slate-400'}">#${idx + 1}</td>
+          <td class="px-4 py-3 font-bold text-slate-900">${c.name} ${idx === 0 ? '<span class="ml-1 text-[10px] bg-amber-500 text-white px-1.5 py-0.5 rounded-full">TOP PICK</span>' : ''}</td>
+          <td class="px-4 py-3 text-slate-600">${c.zone} • ${c.type}</td>
+          <td class="px-4 py-3 text-center font-semibold text-slate-700">${c.outlets}</td>
+          <td class="px-4 py-3 text-center font-semibold text-emerald-700">₹${c.defaultAov}</td>
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                <div class="h-full rounded-full ${idx === 0 ? 'bg-amber-500' : 'bg-slate-800'}" style="width: ${c.score}%"></div>
+              </div>
+              <span class="font-black text-slate-900 w-7 text-right">${c.score}</span>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INIT & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Nav Tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Overview Zone Filters
+      document.querySelectorAll('.ov-zone-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ovZone = btn.dataset.zone;
+          document.querySelectorAll('.ov-zone-btn').forEach(b => {
+            b.className = b.dataset.zone === state.ovZone
+              ? 'ov-zone-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900 text-white min-h-[36px]'
+              : 'ov-zone-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]';
+          });
+          renderOverview();
+        });
+      });
+
+      // Overview Type Filters
+      document.querySelectorAll('.ov-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ovType = btn.dataset.type;
+          document.querySelectorAll('.ov-type-btn').forEach(b => {
+            b.className = b.dataset.type === state.ovType
+              ? 'ov-type-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-amber-600 text-white min-h-[36px]'
+              : 'ov-type-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 min-h-[36px]';
+          });
+          renderOverview();
+        });
+      });
+
+      // Explorer Search & Segments
+      document.getElementById('expSearchInput').addEventListener('input', e => {
+        state.expSearch = e.target.value;
+        renderExplorer();
+      });
+      document.querySelectorAll('.exp-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.expSeg = btn.dataset.seg;
+          document.querySelectorAll('.exp-seg-btn').forEach(b => {
+            b.className = b.dataset.seg === state.expSeg
+              ? 'exp-seg-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white min-h-[34px]'
+              : 'exp-seg-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 min-h-[34px]';
+          });
+          renderExplorer();
+        });
+      });
+
+      // Simulator Controls
+      document.getElementById('fmtFullBtn').addEventListener('click', () => {
+        state.sim.format = 'full';
+        updateFormatButtons();
+        updateSimulator();
+      });
+      document.getElementById('fmtCompactBtn').addEventListener('click', () => {
+        state.sim.format = 'compact';
+        updateFormatButtons();
+        updateSimulator();
+      });
+      const bindSim = (id, key) => {
+        document.getElementById(id).addEventListener('input', e => {
+          state.sim[key] = parseFloat(e.target.value);
+          updateSimulator();
+        });
+      };
+      bindSim('rngOrders', 'orders');
+      bindSim('rngAov', 'aov');
+      bindSim('rngDirect', 'directPct');
+      bindSim('rngComm', 'commPct');
+      bindSim('rngFood', 'foodPct');
+      bindSim('rngOpex', 'opex');
+      document.getElementById('simResetBtn').addEventListener('click', () => loadSimCityPreset(state.sim.cityId));
+
+      // Matrix Weight Sliders
+      const bindW = (id, key) => {
+        document.getElementById(id).addEventListener('input', e => {
+          state.weights[key] = parseInt(e.target.value, 10);
+          renderMatrix();
+        });
+      };
+      bindW('wProx', 'prox');
+      bindW('wAov', 'aov');
+      bindW('wVeg', 'veg');
+      bindW('wRisk', 'risk');
+      bindW('wRepeat', 'repeat');
+      document.getElementById('matResetBtn').addEventListener('click', () => {
+        state.weights = { prox: 8, aov: 7, veg: 9, risk: 8, repeat: 8 };
+        ['wProx', 'wAov', 'wVeg', 'wRisk', 'wRepeat'].forEach((id, i) => {
+          document.getElementById(id).value = [8, 7, 9, 8, 8][i];
+        });
+        renderMatrix();
+      });
+
+      // Initial Renders
+      renderOverview();
+      renderExplorer();
+      renderSimPresets();
+      loadSimCityPreset('mumbai');
+      renderMatrix();
+    });
+  </script>
+</body>
+</html>
